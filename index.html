@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Fragility &amp; Headline Reality Lab — How Many Patients Flip a Medical Headline?</title>
+  <meta name="description" content="An interactive meta-science audit of 11 consecutive statistically significant 2026 clinical trials (6,889 patients) across BMJ, JAMA Network Open, and PLOS Medicine.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="The Fragility & Headline Reality Lab home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-title">Fragility &amp; Headline Reality Lab</span>
+        <span class="brand-sub">2026 Audit</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link active" href="#overview" data-nav="overview">1. Overview</a>
+        <a class="nav-link" href="#lab" data-nav="lab">2. Flip Lab</a>
+        <a class="nav-link" href="#calculator" data-nav="calculator">3. Calculator</a>
+        <a class="nav-link" href="#methods" data-nav="methods">Methods</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Header -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">2026 META-SCIENCE AUDIT &bull; BMJ, JAMA NETWORK OPEN &amp; PLOS MEDICINE</div>
+        <div class="hero-grid">
+          <div>
+            <h1>How Many Patients Flip a Medical Headline?</h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+              An interactive audit of 11 consecutive statistically significant clinical trials (6,889 patients) screened from 200 recent PubMed records—testing how easily statistical significance breaks, how missing follow-up compares, and how relative headlines translate into real people.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#lab">Explore the Interactive Flip Lab &darr;</a>
+              <a class="btn btn-secondary" href="#calculator">Test Your Own Headline &rarr;</a>
+            </div>
+          </div>
+          <aside class="hero-aside" aria-label="Guide for readers">
+            <div class="hero-aside-label">Reading this audit</div>
+            <p>
+              Built for curious STEM readers—not just clinicians. Every trial uses exact two-sided Fisher statistics computed live in your browser from verified raw 2&times;2 counts. Hover or focus dotted terms like
+              <span class="term" tabindex="0" data-tip="Fragility Index (FI): the fewest patients whose outcome would need to switch (e.g., non-event to event) to push Fisher's exact p-value to 0.05 or higher.">FI</span>,
+              <span class="term" tabindex="0" data-tip="Fragility Quotient (FQ): FI divided by total analyzed patients (%), normalizing fragility for trial sample size.">FQ</span>,
+              <span class="term" tabindex="0" data-tip="Lost to Follow-Up (LTFU): participants missing or excluded from the primary outcome analysis after randomization.">LTFU</span>, and
+              <span class="term" tabindex="0" data-tip="Number Needed to Treat (NNT): roughly how many patients need the intervention instead of the control for 1 additional person to benefit (or avoid 1 bad outcome).">NNT</span>
+              for plain-language definitions.
+            </p>
+          </aside>
+        </div>
+
+        <!-- 4 Dynamic Key-Finding Stat Strips -->
+        <div class="stat-strip" id="hero-stat-strip" aria-label="Key audit findings">
+          <!-- Populated dynamically from window.AUDIT_DATA -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Station 1: The 2026 Consecutive Audit Overview -->
+    <section class="station" id="overview">
+      <div class="container">
+        <header class="station-header">
+          <div>
+            <div class="station-num">Station 1 of 3</div>
+            <h2>The 2026 Consecutive Audit Overview</h2>
+            <p class="station-lead">
+              Every dot represents one consecutive two-arm parallel superiority trial meeting eligibility across Ranks #1–#200. Compare statistical stability against clinical effect size and attrition—then click any trial to stress-test it patient by patient.
+            </p>
+          </div>
+        </header>
+
+        <!-- Interactive SVG Landscape Chart -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Fragility vs. Clinical Reality</h3>
+              <p class="card-sub">Pseudo-log scaling spreads clustered low-FI trials clearly. Click any trial dot to open it in Station 2.</p>
+            </div>
+            <div class="axis-controls">
+              <div class="axis-control-pair">
+                <span class="axis-control-label">X-axis</span>
+                <div class="seg-group" role="group" aria-label="Chart X-axis metric">
+                  <button type="button" class="seg-btn active" data-x-mode="fi">Fragility Index (FI)</button>
+                  <button type="button" class="seg-btn" data-x-mode="fq">Quotient (FQ %)</button>
+                </div>
+              </div>
+              <div class="axis-control-pair">
+                <span class="axis-control-label">Y-axis</span>
+                <div class="seg-group" role="group" aria-label="Chart Y-axis metric">
+                  <button type="button" class="seg-btn active" data-y-mode="ard">|ARD| (%)</button>
+                  <button type="button" class="seg-btn" data-y-mode="ratio">LTFU / FI Ratio</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="landscape-svg" class="landscape-svg" viewBox="0 0 920 430" role="img" aria-label="Interactive scatter plot of the 11 audited clinical trials comparing fragility against absolute effect size or attrition ratio"></svg>
+            <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+          </div>
+
+          <div class="chart-legend">
+            <div class="legend-items">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--terracotta);"></span>Relative only (n=5)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--navy);"></span>Both relative &amp; absolute (n=3)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--teal);"></span>Absolute only (n=2)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--ochre);"></span>Proportions + p-value only (n=1)</span>
+              <span class="legend-item"><span class="legend-ring"></span>Dashed ring: LTFU &ge; FI</span>
+            </div>
+            <span class="mono" style="font-size: 0.72rem; color: var(--ink-soft);">Hover for metrics &bull; Click dot to inspect</span>
+          </div>
+        </div>
+
+        <!-- Sortable & Filterable Audit Table -->
+        <div class="card table-card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Complete Audited Cohort (11 Consecutive Trials)</h3>
+              <p class="card-sub">All statistics recomputed from verified raw 2&times;2 counts using exact two-sided Fisher's test and Newcombe-Wilson 95% CIs.</p>
+            </div>
+            <span class="table-count" id="table-count">Showing 11 of 11 trials</span>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group" role="group" aria-label="Filter by journal">
+              <span class="filter-label">Journal</span>
+              <button type="button" class="pill active" data-filter-journal="all">All</button>
+              <button type="button" class="pill" data-filter-journal="BMJ">BMJ</button>
+              <button type="button" class="pill" data-filter-journal="JAMA Network Open">JAMA Network Open</button>
+              <button type="button" class="pill" data-filter-journal="PLOS Medicine">PLOS Medicine</button>
+            </div>
+            <div class="filter-group" role="group" aria-label="Filter by vulnerability">
+              <span class="filter-label">Flag</span>
+              <button type="button" class="pill active" data-filter-flag="all">All</button>
+              <button type="button" class="pill" data-filter-flag="ltfu">LTFU &ge; FI</button>
+              <button type="button" class="pill" data-filter-flag="relative">Relative-Only Abstract</button>
+              <button type="button" class="pill" data-filter-flag="discrepancy">Discrepancy Flagged</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="audit-table" id="audit-table">
+              <thead>
+                <tr>
+                  <th><button type="button" class="sort-btn" data-sort="first_author_year">Trial &amp; Journal <span class="sort-arrow">&#8597;</span></button></th>
+                  <th class="num"><button type="button" class="sort-btn" data-sort="total_n">N <span class="sort-arrow">&#8597;</span></button></th>
+                  <th class="num"><button type="button" class="sort-btn" data-sort="fisher_p_initial">Fisher p <span class="sort-arrow">&#8597;</span></button></th>
+                  <th class="num"><button type="button" class="sort-btn active" data-sort="fi_walsh">FI <span class="sort-arrow">&#8593;</span></button></th>
+                  <th class="num"><button type="button" class="sort-btn" data-sort="fq_pct">FQ (%) <span class="sort-arrow">&#8597;</span></button></th>
+                  <th class="num"><button type="button" class="sort-btn" data-sort="total_ltfu">LTFU <span class="sort-arrow">&#8597;</span></button></th>
+                  <th><button type="button" class="sort-btn" data-sort="abs_diff_pct">Relative vs. Absolute <span class="sort-arrow">&#8597;</span></button></th>
+                  <th class="num"><button type="button" class="sort-btn" data-sort="nnt">NNT <span class="sort-arrow">&#8597;</span></button></th>
+                  <th>Abstract Framing</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <div id="table-empty" class="table-empty" hidden>No trials match this filter combination. Reset one of the filters above to view the cohort.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Station 2: The Interactive Flip & Framing Lab -->
+    <section class="station station-alt" id="lab">
+      <div class="container">
+        <header class="station-header">
+          <div>
+            <div class="station-num">Station 2 of 3 &bull; Centerpiece</div>
+            <h2>The Interactive Flip &amp; Framing Lab</h2>
+            <p class="station-lead">
+              Flip individual patient outcomes one at a time to watch exact significance break in real time, compare those flips against missing follow-up, and translate headline ratios into 100 ordinary people.
+            </p>
+          </div>
+        </header>
+
+        <!-- Quick-Story Selector Chips + Dropdown -->
+        <div class="lab-selector-bar">
+          <div class="story-chips" role="group" aria-label="Featured trial narratives" id="story-chips">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="trial-picker-wrap">
+            <label for="trial-select">All 11 trials</label>
+            <select id="trial-select" class="trial-select" aria-label="Select any of the 11 audited trials"></select>
+          </div>
+        </div>
+
+        <!-- Trial Context Banner -->
+        <div class="context-banner" id="trial-context-banner">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Split Two-Column Workspace -->
+        <div class="lab-grid">
+          <!-- Left Panel: Live Click-to-Flip Fragility Simulator -->
+          <div class="card card-pad" id="simulator-panel">
+            <div class="panel-eyebrow">Left Panel &bull; Exact Statistical Stability</div>
+            <h3 class="card-title">Live Click-to-Flip Fragility Simulator</h3>
+            <p class="card-sub" id="sim-subtitle">Switch outcomes in the lower-event-rate arm while holding arm totals fixed.</p>
+
+            <!-- Live 2x2 Outcome Table -->
+            <table class="sim-table" id="sim-table" aria-live="polite">
+              <thead>
+                <tr>
+                  <th>Arm</th>
+                  <th>Events</th>
+                  <th>Non-events</th>
+                  <th>Total</th>
+                  <th>Rate (%)</th>
+                </tr>
+              </thead>
+              <tbody id="sim-table-body"></tbody>
+            </table>
+
+            <!-- Arm Flip Direction Toggle -->
+            <div class="sim-mode-row">
+              <span class="axis-control-label">Flip arm</span>
+              <div class="seg-group" role="group" aria-label="Choose which arm to flip">
+                <button type="button" class="seg-btn active" id="btn-arm-lower" data-arm-mode="lower">Lower-rate arm (Walsh)</button>
+                <button type="button" class="seg-btn" id="btn-arm-higher" data-arm-mode="higher">Higher-rate arm</button>
+              </div>
+            </div>
+
+            <!-- Interactive Flip Controls -->
+            <div class="flip-controls">
+              <button type="button" class="btn btn-accent btn-sm" id="btn-flip-plus">+1 Flip</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-flip-minus">&minus;1 Undo</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-flip-auto">Auto-Flip to Break Significance</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-flip-reset">Reset</button>
+              <span class="flip-counter" id="flip-counter">Flips: <strong>0</strong></span>
+            </div>
+
+            <div class="arm-note" id="arm-note"></div>
+
+            <!-- Visual Clickable Patient Chips / Proportional Large-Arm Bar -->
+            <div class="chip-field-wrap" id="chip-field-wrap"></div>
+
+            <!-- Live Statistical Threshold Meter -->
+            <div class="meter-box" id="threshold-meter"></div>
+
+            <!-- Attrition Vulnerability Bar -->
+            <div class="ltfu-box" id="ltfu-box"></div>
+          </div>
+
+          <!-- Right Panel: Headline vs 100-Person Reality Translator -->
+          <div class="card card-pad" id="translator-panel">
+            <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:12px;">
+              <div>
+                <div class="panel-eyebrow">Right Panel &bull; Framing vs. Real People</div>
+                <h3 class="card-title">Headline vs. 100-Person Reality</h3>
+              </div>
+              <div class="seg-group" role="group" aria-label="Translator display mode">
+                <button type="button" class="seg-btn active" data-trans-view="both">Both</button>
+                <button type="button" class="seg-btn" data-trans-view="headline">Headline View</button>
+                <button type="button" class="seg-btn" data-trans-view="reality">Reality (100)</button>
+              </div>
+            </div>
+
+            <div id="translator-body">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Provenance & Verification Notes Accordion -->
+        <details class="accordion" id="provenance-accordion">
+          <summary>
+            <span id="provenance-summary-label">Audit Provenance, Source Quotes &amp; Verification Notes</span>
+            <span class="acc-chevron" aria-hidden="true">&#9656;</span>
+          </summary>
+          <div class="accordion-body" id="provenance-body">
+            <!-- Populated dynamically -->
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Station 3: Test Any Study or Headline -->
+    <section class="station" id="calculator">
+      <div class="container">
+        <header class="station-header">
+          <div>
+            <div class="station-num">Station 3 of 3 &bull; Open Public Tool</div>
+            <h2>Test Any Study or Headline</h2>
+            <p class="station-lead">
+              Evaluate any binary two-arm study from raw counts, or deconstruct a news headline's relative percentage into real people out of 100 or 1,000. Everything runs privately in your browser using the same verified engine.
+            </p>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="tabs-bar" role="tablist" aria-label="Calculator tools">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-2x2" id="tab-2x2" data-tab="2x2">
+              Tab A &mdash; Study 2&times;2 Fragility &amp; NNT Calculator
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-decon" id="tab-decon" data-tab="decon">
+              Tab B &mdash; Headline Deconstructor (Baseline Risk + Relative %)
+            </button>
+          </div>
+
+          <!-- Tab A: 2x2 Study Calculator -->
+          <div class="tab-panel active" id="panel-2x2" role="tabpanel" aria-labelledby="tab-2x2">
+            <div class="calc-grid">
+              <div class="form-box">
+                <div class="preset-row">
+                  <button type="button" class="btn btn-secondary btn-xs" id="preset-fragile">Load Fragile Example</button>
+                  <button type="button" class="btn btn-secondary btn-xs" id="preset-robust">Load Robust Example</button>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="c-int-ev">Intervention events</label>
+                    <input type="number" id="c-int-ev" min="0" step="1" value="18">
+                  </div>
+                  <div class="field">
+                    <label for="c-int-n">Intervention total (N)</label>
+                    <input type="number" id="c-int-n" min="1" step="1" value="120">
+                  </div>
+                  <div class="field">
+                    <label for="c-ctrl-ev">Control events</label>
+                    <input type="number" id="c-ctrl-ev" min="0" step="1" value="32">
+                  </div>
+                  <div class="field">
+                    <label for="c-ctrl-n">Control total (N)</label>
+                    <input type="number" id="c-ctrl-n" min="1" step="1" value="120">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="c-dir">Outcome direction</label>
+                  <select id="c-dir">
+                    <option value="unfavorable">Unfavorable / Bad event (e.g., complication, relapse)</option>
+                    <option value="favorable">Favorable / Good event (e.g., recovery, remission)</option>
+                  </select>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="c-ltfu">Missing / LTFU (optional)</label>
+                    <input type="number" id="c-ltfu" min="0" step="1" placeholder="e.g., 14" value="14">
+                  </div>
+                  <div class="field">
+                    <label for="c-alpha">Significance cutoff (&alpha;)</label>
+                    <input type="number" id="c-alpha" min="0.001" max="0.2" step="0.001" value="0.05">
+                  </div>
+                </div>
+                <p class="field-hint">Tip: These presets are illustrative teaching examples, not part of the 11-trial audit cohort.</p>
+                <div class="form-error" id="calc-error" role="alert"></div>
+              </div>
+
+              <div id="calc-output">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab B: Headline Deconstructor -->
+          <div class="tab-panel" id="panel-decon" role="tabpanel" aria-labelledby="tab-decon">
+            <div class="calc-grid">
+              <div class="form-box">
+                <div class="preset-row">
+                  <button type="button" class="btn btn-secondary btn-xs" id="decon-preset-low">Illustrative Example: 2% baseline, 50% RRR</button>
+                  <button type="button" class="btn btn-secondary btn-xs" id="decon-preset-high">Illustrative Example: 40% baseline, 50% RRR</button>
+                </div>
+                <p class="field-hint" style="margin-bottom: 12px;">
+                  Both presets above are <strong>illustrative educational examples</strong> showing why the same &ldquo;50% risk reduction&rdquo; headline means something radically different depending on starting risk.
+                </p>
+
+                <div class="field">
+                  <label for="d-base-num">Baseline risk in control group (%)</label>
+                  <div class="slider-row">
+                    <input type="range" id="d-base-range" min="0.2" max="80" step="0.2" value="2">
+                    <input type="number" id="d-base-num" min="0.1" max="99" step="0.1" value="2">
+                  </div>
+                  <span class="field-hint">Switches automatically to a 1,000-person grid when baseline risk &lt; 2% (or ARD &lt; 1%).</span>
+                </div>
+
+                <div class="field" style="margin-top: 14px;">
+                  <label for="d-rrr-num">Headline Relative Risk Reduction (%)</label>
+                  <div class="slider-row">
+                    <input type="range" id="d-rrr-range" min="1" max="95" step="1" value="50">
+                    <input type="number" id="d-rrr-num" min="0" max="99" step="1" value="50">
+                  </div>
+                  <span class="field-hint">Example: &ldquo;cuts risk in half&rdquo; = 50% RRR (RR = 0.50).</span>
+                </div>
+              </div>
+
+              <div id="decon-output">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The 3-Check Headline Shield -->
+        <div class="shield-grid" aria-label="The 3-Check Headline Shield">
+          <article class="shield-card">
+            <div class="shield-num">Check 01 &bull; Baseline Reality</div>
+            <h3>Ask for the Absolute Baseline</h3>
+            <p>&ldquo;Relative % drops look dramatic when baseline risk is small—what changes out of 100 people?&rdquo; Always pair RR/RRR/OR with the starting risk, absolute difference (ARD), and NNT.</p>
+          </article>
+          <article class="shield-card">
+            <div class="shield-num">Check 02 &bull; Sensitivity</div>
+            <h3>Check the Tipping Point (FI &amp; FQ)</h3>
+            <p>&ldquo;How many outcome flips erase p &lt; 0.05, and what fraction of the trial is that?&rdquo; Interpret FI alongside sample size (FQ), effect size, and 95% confidence intervals—never alone.</p>
+          </article>
+          <article class="shield-card">
+            <div class="shield-num">Check 03 &bull; Attrition</div>
+            <h3>Compare Missing Data to Fragility</h3>
+            <p>&ldquo;Did more people drop out or get excluded than it takes to flip the result?&rdquo; When LTFU equals or exceeds FI, unobserved outcomes could plausibly alter the statistical conclusion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Station 4: Methods, Mini-PRISMA, Guardrails & Open Data -->
+    <section class="station station-alt" id="methods">
+      <div class="container">
+        <header class="station-header">
+          <div>
+            <div class="station-num">Methods &amp; Scientific Integrity</div>
+            <h2>Reproducible Protocol, Mini-PRISMA &amp; Open Data</h2>
+            <p class="station-lead">
+              Every number in this application traces directly to a locked consecutive PubMed sample, documented screening exclusions, and openly downloadable CSV/JSON files.
+            </p>
+          </div>
+        </header>
+
+        <div class="methods-grid">
+          <!-- Left: Search & Mini-PRISMA -->
+          <div class="card card-pad">
+            <h3 class="card-title">Search Strategy &amp; Mini-PRISMA Flow</h3>
+            <p class="card-sub">Executed 29 Dec 2026 &bull; Filter: Free full text &bull; Sort: Most recent &bull; Screened consecutively: Ranks #1–#200.</p>
+
+            <div class="query-box">
+              <code id="pubmed-query">("JAMA Netw Open"[ta] OR "BMJ"[ta] OR "PLoS Med"[ta]) AND "Randomized Controlled Trial"[pt]</code>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-copy-query">Copy</button>
+            </div>
+
+            <div class="prisma-flow" role="region" aria-label="Mini-PRISMA study selection flow diagram">
+              <div class="prisma-row">
+                <div class="prisma-box is-main">
+                  <div class="prisma-num">3,783</div>
+                  <div>Records identified on PubMed</div>
+                  <div style="font-size:0.72rem; color:var(--ink-soft);">Free full text, Most recent, 29 Dec 2026</div>
+                </div>
+                <div class="prisma-arrow-right" aria-hidden="true"></div>
+                <div style="font-size:0.74rem; color:var(--ink-soft); padding-left:6px;">
+                  Consecutive top-200 slice screened without cherry-picking.
+                </div>
+              </div>
+
+              <div class="prisma-arrow-down" aria-hidden="true"><span>&darr;</span><span></span><span></span></div>
+
+              <div class="prisma-row">
+                <div class="prisma-box is-main">
+                  <div class="prisma-num">200</div>
+                  <div>Consecutive records screened (Ranks #1&ndash;#200)</div>
+                </div>
+                <div class="prisma-arrow-right" aria-hidden="true">&rarr;</div>
+                <div class="prisma-box is-excl">
+                  <div class="prisma-num">187</div>
+                  <div><strong>Excluded at abstract screening</strong></div>
+                  <ul class="prisma-excl-list">
+                    <li>Not 2-arm parallel superiority: <strong>78</strong></li>
+                    <li>Non-binary primary outcome: <strong>52</strong></li>
+                    <li>Secondary / post-hoc / protocol / feasibility: <strong>41</strong></li>
+                    <li>Non-significant primary outcome: <strong>10</strong></li>
+                    <li>Pure time-to-event endpoint: <strong>5</strong></li>
+                    <li>Single-arm feasibility threshold: <strong>1</strong></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="prisma-arrow-down" aria-hidden="true"><span>&darr;</span><span></span><span></span></div>
+
+              <div class="prisma-row">
+                <div class="prisma-box is-main">
+                  <div class="prisma-num">13</div>
+                  <div>Full-text RCTs assessed</div>
+                </div>
+                <div class="prisma-arrow-right" aria-hidden="true">&rarr;</div>
+                <div class="prisma-box is-excl">
+                  <div class="prisma-num">2</div>
+                  <div><strong>Excluded at full text</strong></div>
+                  <ul class="prisma-excl-list">
+                    <li><a href="https://pubmed.ncbi.nlm.nih.gov/42579279/" target="_blank" rel="noopener noreferrer">Gu et al., 2026</a> &mdash; pilot without power calculation or raw counts</li>
+                    <li><a href="https://pubmed.ncbi.nlm.nih.gov/42842248/" target="_blank" rel="noopener noreferrer">Kamihara et al., 2026</a> &mdash; ordinal change-from-baseline model with baseline imbalance</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="prisma-arrow-down" aria-hidden="true"><span>&darr;</span><span></span><span></span></div>
+
+              <div class="prisma-row">
+                <div class="prisma-box is-final">
+                  <div class="prisma-num" style="color:var(--teal);">11</div>
+                  <div><strong>Final Included Cohort (6,889 patients)</strong></div>
+                  <div style="font-size:0.72rem; color:var(--ink-muted);">JAMA Network Open: 6 &bull; BMJ: 4 &bull; PLOS Medicine: 1</div>
+                </div>
+                <div class="prisma-arrow-right" aria-hidden="true"></div>
+                <div style="font-size:0.73rem; color:var(--ink-soft); padding-left:6px;">
+                  10/11 significant under exact Fisher p &lt; 0.05; Rubinstein et al. prints P=0.04 (abstract) / P=0.05 (Table 3), Fisher p = 0.0580 (FI = 0).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Scientific Humility & Open Data -->
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="card card-pad">
+              <h3 class="card-title">Scientific Humility &amp; Guardrails</h3>
+              <p class="card-sub">What this audit can—and cannot—conclude.</p>
+              <ul class="guardrail-list">
+                <li>
+                  <span class="g-idx">1</span>
+                  <span><strong>Low FI does not imply error, bias, or fraud.</strong> It measures statistical sensitivity to a small number of outcome changes under an unadjusted two-sided Fisher's exact test, which may differ slightly from covariate-adjusted or stratified primary models.</span>
+                </li>
+                <li>
+                  <span class="g-idx">2</span>
+                  <span><strong>FI depends on sample size and the p = 0.05 threshold.</strong> Larger trials mechanically accommodate more flips, and dichotomizing p-values loses nuance—which is why this lab always pairs FI with <strong>FQ</strong>, absolute/relative effect sizes, and 95% confidence intervals.</span>
+                </li>
+                <li>
+                  <span class="g-idx">3</span>
+                  <span><strong>Small consecutive pilot cohort (n = 11).</strong> Drawn from three open-access general medical journals in 2026, these 11 trials illustrate concrete communication and fragility patterns but cannot be generalized as a prevalence rate across all biomedical literature.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card card-pad">
+              <h3 class="card-title">Open Data &amp; Reproducibility</h3>
+              <p class="card-sub">Download the exact verified files powering every chart, badge, and calculation above.</p>
+              <div class="download-stack">
+                <a class="dl-btn" href="data/audited_trials_summary.csv" download="audited_trials_summary.csv">
+                  <span>
+                    <div class="dl-title">Download Master Audit Dataset (CSV)</div>
+                    <div class="dl-meta">data/audited_trials_summary.csv &bull; 11 rows &times; 81 columns</div>
+                  </span>
+                  <span class="dl-badge">CSV &darr;</span>
+                </a>
+                <a class="dl-btn" href="data/audited_trials_master.json" download="audited_trials_master.json">
+                  <span>
+                    <div class="dl-title">Download Full Provenance JSON</div>
+                    <div class="dl-meta">data/audited_trials_master.json &bull; Quotes, discrepancies, exclusions</div>
+                  </span>
+                  <span class="dl-badge">JSON &darr;</span>
+                </a>
+              </div>
+              <p style="margin-top:11px; font-size:0.75rem; color:var(--ink-soft);">
+                Methods: Walsh FI (adapted for unequal allocation: lower-rate arm non-event &rarr; event), exact log-factorial Fisher test, Wald log RR 95% CI, Woolf log OR 95% CI, Newcombe-Wilson Method 10 ARD 95% CI, Altman (1998) inverse NNT 95% CI.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-label">Educational Disclaimer</div>
+          <p>
+            For statistical education and science-communication literacy only. This tool provides zero individualized medical advice and does not evaluate clinical appropriateness for any patient.
+          </p>
+        </div>
+        <div>
+          <div class="footer-label">Tools &amp; AI Disclosure</div>
+          <p>
+            Study protocol, PubMed screening decisions, full-text verification, and scientific conclusions were directed and verified by the entrant. AI coding/writing assistants (Claude and Gemini/Antigravity) were used for structured PDF extraction assistance, front-end HTML/CSS/JavaScript implementation, and English copy-editing, with all statistical calculations independently verified via Python (<code>scipy.stats</code>).
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>The Fragility &amp; Headline Reality Lab &bull; Zero-Build Static Edition</span>
+        <span>Data audited through 29 Dec 2026 &bull; Verified client-side math parity (&lt; 10<sup>&minus;6</sup>)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Offline-safe bundled dataset + exact stats engine + app -->
+  <script src="js/trials-data.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

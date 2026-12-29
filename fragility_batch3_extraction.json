@@ -1,0 +1,271 @@
+[
+  {
+    "eligibility_decision": "INCLUDE",
+    "eligibility_note": "2-arm, 1:1, double-blind, placebo-controlled superiority RCT. Single binary primary outcome, significant (P<0.001). Raw counts reported.",
+    "identification": {
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.1136/bmj-2026-101087",
+      "journal": "BMJ (2026;395:e101087)",
+      "pub_date": "2026-11-11",
+      "pub_date_source": "Page margin: first published 11 November 2026",
+      "first_author_year": "Yang et al., 2026",
+      "short_title": "Withholding ACE inhibitors or ARBs before surgery",
+      "clinical_domain": "Anaesthesia / Perioperative Medicine"
+    },
+    "design_outcome": {
+      "is_co_primary": "No",
+      "analysis_set": "\"intention-to-treat\" (defined as randomised, consented AND underwent surgery, so functionally modified ITT)",
+      "allocation_ratio": "1:1",
+      "special_method_note": "Double-blind, placebo-controlled. Permuted blocks of 2 and 4, stratified by centre. Covariate-adjusted logistic regression is the main analysis. Complete-case.",
+      "primary_outcome_name": "Perioperative hypotension (mean BP <65 mm Hg or >=30% decrease from baseline, requiring IV fluid and/or vasopressor), during surgery or in recovery",
+      "outcome_direction": "unfavorable"
+    },
+    "table_2x2": {
+      "intervention_name": "Discontinue ACE inhibitor/ARB on morning of surgery (placebo)",
+      "int_events": 314,
+      "int_n": 1008,
+      "control_name": "Continue usual ACE inhibitor/ARB",
+      "ctrl_events": 457,
+      "ctrl_n": 1004,
+      "counts_source_location": "Results p.6, Primary outcome: \"314/1008 (31.2%) patients in the no antihypertensive group versus 457/1004\"; Table 2 p.6 (Overall, ITT); Abstract. NB: Table 2 lists the CONTROL column first."
+    },
+    "reported_statistics": {
+      "reported_p_value": "P<0.001",
+      "reported_effect_measures": {
+        "adjusted": "OR 0.52 (0.43 to 0.63); RR 0.69 (0.62 to 0.77) [Table 2 p.6]",
+        "unadjusted": "OR 0.54 (0.45 to 0.65); RR 0.68 (0.61 to 0.77) [Table 2 p.6]",
+        "absolute_risk_difference_pct": "-14.37 (-18.54 to -10.14) [Table 2 p.6, listed with the unadjusted estimates]"
+      },
+      "authors_statistical_test": "Multivariable logistic regression adjusted for age, BMI, ASA class, hypertension grade, preoperative MI, atrial fibrillation, diabetes, anaemia, diuretics and centre (Methods p.3)"
+    },
+    "attrition": {
+      "int_randomized": 1018,
+      "ctrl_randomized": 1018,
+      "int_ltfu": 10,
+      "ctrl_ltfu": 14,
+      "total_ltfu": 24,
+      "ltfu_derivation": "Intervention: 7 surgery cancelled/delayed + 3 withdrew consent. Control: 10 + 4.",
+      "missing_data_handling": "Complete-case; randomised patients without surgery or consent excluded from ITT",
+      "ltfu_source_location": "Fig 1 p.5; Results p.6: \"Surgery was cancelled or delayed in 17 of those patients, and seven patients withdrew consent.\"",
+      "other_attrition_not_affecting_primary": "Lost to 30-day follow-up: intervention 4, control 3 (Fig 1). These patients remain in the primary analysis denominators."
+    },
+    "abstract_framing": {
+      "abstract_reports_relative": "Yes",
+      "relative_quote": "adjusted odds ratio 0.52 (95% confidence interval (CI) 0.43 to 0.63)",
+      "abstract_reports_absolute_diff": "Yes",
+      "absolute_quote": "absolute risk difference -14.4% (95% CI -18.5% to -10.1%)",
+      "abstract_reports_raw_pcts": "Yes",
+      "abstract_reports_nnt": "No",
+      "abstract_framing_category": "Both relative & absolute",
+      "coder_note": "The abstract pairs an adjusted OR with the unadjusted risk difference."
+    },
+    "plain_language_summary": "In older adults taking certain blood pressure medicines, low blood pressure around surgery was recorded less often when the medicine was replaced with a placebo on the morning of surgery than when it was continued.",
+    "needs_human_check": [
+      "PMID not printed in PDF."
+    ]
+  },
+  {
+    "eligibility_decision": "INCLUDE",
+    "eligibility_note": "PROVISIONAL / BORDERLINE. Body text and Table 3 give P=0.05 (abstract says P=0.04). Included on 'CI excluding null': risk difference CI 0.1% to 14.1% (Results p.6) and hospital-adjusted RR CI 1.01 to 1.19 (Table 3). Crude RR CI is 1.00 to 1.20. Expected FI=0.",
+    "identification": {
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.1136/bmj-2026-100195",
+      "journal": "BMJ (2026;394:e100195)",
+      "pub_date": "2026-08-06",
+      "pub_date_source": "Page margin: first published 6 August 2026",
+      "first_author_year": "Rubinstein et al., 2026",
+      "short_title": "Digital adherence tool for tuberculosis treatment success",
+      "clinical_domain": "Infectious Disease"
+    },
+    "design_outcome": {
+      "is_co_primary": "No",
+      "analysis_set": "\"intention-to-treat\" (excludes 30 post-randomisation protocol deviations, so functionally modified ITT)",
+      "allocation_ratio": "1:1",
+      "special_method_note": "Pragmatic; participants unmasked; follow-up data collector and analysts masked. Permuted blocks of 6-10 stratified by hospital. Planned sample 400, randomised 555. Per-protocol analysis also reported.",
+      "primary_outcome_name": "Treatment success (cure or treatment completion, WHO definitions) at end of tuberculosis treatment",
+      "outcome_direction": "favorable"
+    },
+    "table_2x2": {
+      "intervention_name": "TB-TST digital adherence technology plus standard of care",
+      "int_events": 208,
+      "int_n": 255,
+      "control_name": "Standard of care",
+      "ctrl_events": 201,
+      "ctrl_n": 270,
+      "counts_source_location": "Table 3 p.6 (Intention-to-treat): \"82 (208/255)\" and \"74 (201/270)\"; Results p.6; Abstract. Table 2 p.5 agrees (166 completed + 42 cured; 158 + 43)."
+    },
+    "reported_statistics": {
+      "reported_p_value": "Results p.6 and Table 3: P=0.05. Abstract: P=0.04 (CONFLICT)",
+      "reported_effect_measures": {
+        "results_text": "risk difference 7.1% (95% CI 0.1% to 14.1%); risk ratio 1.10 (95% CI 1.00 to 1.20)",
+        "abstract": "risk difference 7.1% (95% CI 1.1% to 14.1%); risk ratio 1.10 (1.00 to 1.20)",
+        "adjusted_by_hospital": "RR 1.10 (1.01 to 1.19), P=0.05 [Table 3 p.6]"
+      },
+      "authors_statistical_test": "Chi-square tests, with relative risks and risk differences with 95% CIs (Methods p.5); logistic regression adjusting for hospital and marital status described as supplementary"
+    },
+    "attrition": {
+      "int_randomized": 277,
+      "ctrl_randomized": 278,
+      "int_ltfu": 22,
+      "ctrl_ltfu": 8,
+      "total_ltfu": 30,
+      "ltfu_derivation": "Post-randomisation exclusions: drug-resistant TB 10 v 4, hospital admission 9 v 3, incarceration 3 v 1.",
+      "missing_data_handling": "Protocol deviations excluded (complete-case). Clinical 'loss to follow-up' (treatment interruption) stays in the denominator as non-success; this is inferred from Table 2 arithmetic, not stated.",
+      "ltfu_source_location": "Fig 2 p.4; Results p.5: \"30 were excluded owing to deviation from the protocol\"",
+      "clinical_ltfu_counted_as_nonsuccess": {
+        "int": 44,
+        "ctrl": 66,
+        "source": "Table 2 p.5"
+      }
+    },
+    "abstract_framing": {
+      "abstract_reports_relative": "Yes",
+      "relative_quote": "the risk ratio was 1.10 (1.00 to 1.20; P=0.04)",
+      "abstract_reports_absolute_diff": "Yes",
+      "absolute_quote": "The risk difference was 7.1% (95% confidence interval 1.1% to 14.1%)",
+      "abstract_reports_raw_pcts": "Yes",
+      "abstract_reports_nnt": "No",
+      "abstract_framing_category": "Both relative & absolute",
+      "coder_note": "Abstract P value and lower CI bound of the risk difference do not match the body."
+    },
+    "plain_language_summary": "Among people treated for tuberculosis, a somewhat higher share of those offered a smartphone support tool were recorded as successfully treated than of those given usual care, a result at the edge of statistical significance.",
+    "needs_human_check": [
+      "Adjudicate eligibility: primary P is printed as 0.05 in Results and Table 3 but 0.04 in Abstract. Recalculated from counts (not from PDF): uncorrected chi-square p=0.049, Fisher p=0.058, Yates p=0.063.",
+      "Risk difference lower bound: 0.1% (Results) v 1.1% (Abstract). Recalculation from counts supports 0.1%.",
+      "Check the protocol/registry (NCT04221789) for the prespecified primary analysis set, test and sample size.",
+      "Secondary inconsistencies: per-protocol control loss to follow-up is 66/260 in text v 66/270 in Table 3; Table 4 subgroup denominators do not all sum to 255 and 270.",
+      "PMID not printed in PDF."
+    ]
+  },
+  {
+    "eligibility_decision": "INCLUDE",
+    "eligibility_note": "2-arm, 1:1, double-blind, placebo-controlled phase 3 superiority RCT. Binary composite primary, P=0.01 against threshold P<0.048.",
+    "identification": {
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.1136/bmj-2026-089636",
+      "journal": "BMJ (2026;392:e089636)",
+      "pub_date": "2026-05-13",
+      "pub_date_source": "Page margin: first published 13 May 2026",
+      "first_author_year": "Zhang et al., 2026",
+      "short_title": "Tranexamic acid for haemorrhage in placenta praevia",
+      "clinical_domain": "Obstetrics"
+    },
+    "design_outcome": {
+      "is_co_primary": "No",
+      "analysis_set": "\"intention-to-treat\" (excludes withdrawals, post-randomisation ineligibility and missing outcome, so functionally modified ITT)",
+      "allocation_ratio": "1:1",
+      "special_method_note": "Double-blind. Interim analysis with O'Brien-Fleming boundary: 95.2% CI, significance P<0.048. Composite outcome. Open-label tranexamic acid permitted as rescue.",
+      "primary_outcome_name": "Postpartum haemorrhage (calculated estimated blood loss >=1000 mL or red cell transfusion) within 2 days after delivery",
+      "outcome_direction": "unfavorable"
+    },
+    "table_2x2": {
+      "intervention_name": "Tranexamic acid 1 g plus prophylactic oxytocin",
+      "int_events": 251,
+      "int_n": 845,
+      "control_name": "Placebo plus prophylactic oxytocin",
+      "ctrl_events": 297,
+      "ctrl_n": 846,
+      "counts_source_location": "Results p.5: \"251 of 845 participants (29.7%) in the tranexamic acid group and 297 of 846 (35.1%)\"; Abstract. NB: Table 2 p.6 column header says placebo n=849, but the primary-outcome denominator is 846."
+    },
+    "reported_statistics": {
+      "reported_p_value": "P=0.01 (threshold P<0.048)",
+      "reported_effect_measures": {
+        "primary": "relative risk 0.85, 95.2% CI 0.75 to 0.96",
+        "nnt_body_only": "19 (95% CI 10 to 104) [Results p.6]"
+      },
+      "authors_statistical_test": "Log-binomial mixed effects regression, study centre as random effect, adjusted for maternal age group and placenta praevia type; modified Poisson with GEE if non-convergent (Methods p.3)"
+    },
+    "attrition": {
+      "int_randomized": 870,
+      "ctrl_randomized": 862,
+      "int_ltfu": 25,
+      "ctrl_ltfu": 16,
+      "total_ltfu": 41,
+      "ltfu_derivation": "Intervention: 8 met exclusion criteria + 17 withdrew. Control: 2 + 11 + 3 missing primary outcome.",
+      "missing_data_handling": "Complete-case; mean imputation of missing packed cell volume only as a post hoc sensitivity analysis",
+      "ltfu_source_location": "Fig 1 p.4; Results p.4-5: \"38 women were excluded\"; \"not available for three women in the placebo group\""
+    },
+    "abstract_framing": {
+      "abstract_reports_relative": "Yes",
+      "relative_quote": "relative risk 0.85, 95.2% confidence interval (CI) 0.75 to 0.96; P=0.01",
+      "abstract_reports_absolute_diff": "No",
+      "absolute_quote": null,
+      "abstract_reports_raw_pcts": "Yes",
+      "abstract_reports_nnt": "No",
+      "abstract_framing_category": "Relative only",
+      "coder_note": "NNT appears in Results and Discussion but not in the Abstract."
+    },
+    "plain_language_summary": "In women with placenta praevia having a caesarean birth, heavy blood loss or transfusion was recorded somewhat less often with tranexamic acid than with placebo.",
+    "needs_human_check": [
+      "PMID not printed in PDF."
+    ]
+  },
+  {
+    "eligibility_decision": "INCLUDE",
+    "eligibility_note": "2-arm, 1:1 parallel-group RCT with two-sided superiority testing. Binary composite primary, P<0.001. A small pilot informed the sample size; this report is the definitive trial.",
+    "identification": {
+      "pmid": null,
+      "pmcid": null,
+      "doi": "10.1136/bmj-2026-101019",
+      "journal": "BMJ (2026;395:e101019)",
+      "pub_date": "2026-11-04",
+      "pub_date_source": "Page margin: first published 4 November 2026",
+      "first_author_year": "Han et al., 2026",
+      "short_title": "Laryngeal mask versus tracheal tube in children",
+      "clinical_domain": "Anaesthesia / Paediatrics"
+    },
+    "design_outcome": {
+      "is_co_primary": "No",
+      "analysis_set": "\"intention-to-treat\" (all 400 randomised)",
+      "allocation_ratio": "1:1",
+      "special_method_note": "Anaesthetists, surgeons and PACU outcome assessors unmasked; subjective composite outcome. Permuted blocks of 4 stratified by centre. Enrolment stopped early at two of four centres.",
+      "primary_outcome_name": "Any perioperative respiratory adverse event (laryngospasm, bronchospasm, desaturation, airway obstruction, severe cough or stridor), anaesthesia induction to PACU discharge",
+      "outcome_direction": "unfavorable"
+    },
+    "table_2x2": {
+      "intervention_name": "Laryngeal mask airway",
+      "int_events": 45,
+      "int_n": 200,
+      "control_name": "Endotracheal tube",
+      "ctrl_events": 115,
+      "ctrl_n": 200,
+      "counts_source_location": "Results p.4: \"22.5% (45/200) in the LMA group\" and \"57.5% (115/200) in the ETT group\"; Table 2 p.6 (Intention-to-treat); Abstract."
+    },
+    "reported_statistics": {
+      "reported_p_value": "P<0.001",
+      "reported_effect_measures": {
+        "absolute_difference_pct_points": "-35.0 (-43.5 to -25.7) [Table 2 p.6]",
+        "risk_ratio": "0.39 (0.25 to 0.6) [Table 2 p.6]"
+      },
+      "authors_statistical_test": "Pearson chi-square or Fisher exact test 'as appropriate' (which one was used for the primary is not stated); Newcombe-Wilson CI for the absolute difference (Methods p.3)"
+    },
+    "attrition": {
+      "int_randomized": 200,
+      "ctrl_randomized": 200,
+      "int_ltfu": 0,
+      "ctrl_ltfu": 0,
+      "total_ltfu": 0,
+      "ltfu_derivation": "Reported directly.",
+      "missing_data_handling": "No missing primary outcome data; prespecified imputation not used",
+      "ltfu_source_location": "Fig 1 p.4; Results p.4: \"completed in all 400 enrolled participants\""
+    },
+    "abstract_framing": {
+      "abstract_reports_relative": "No",
+      "relative_quote": null,
+      "abstract_reports_absolute_diff": "Yes",
+      "absolute_quote": "absolute risk difference -35.0 percentage points, 95% confidence interval -43.5 to -25.7",
+      "abstract_reports_raw_pcts": "Yes",
+      "abstract_reports_nnt": "No",
+      "abstract_framing_category": "Absolute only",
+      "coder_note": "Risk ratio 0.39 appears in Results and Table 2 only."
+    },
+    "plain_language_summary": "In young children having tonsil or adenoid surgery, breathing-related events were recorded less often with a laryngeal mask than with a breathing tube.",
+    "needs_human_check": [
+      "Reported RR CI (0.25 to 0.60) is wider than a standard unadjusted log-method CI from 45/200 v 115/200 (about 0.29 to 0.52, calculated here, not from PDF). Method for the RR CI is not stated; check the statistical code (Supplement 5).",
+      "PMID not printed in PDF."
+    ]
+  }
+]
